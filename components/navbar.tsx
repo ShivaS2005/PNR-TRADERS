@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Menu, X, MessageCircle } from 'lucide-react';
 import { LogoWordmark } from './logo';
 import { WHATSAPP_ENQUIRE } from '@/lib/data';
@@ -46,7 +46,7 @@ export default function Navbar() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-[70] transition-all duration-300 ${
         scrolled ? 'glass-strong shadow-card-glow' : 'bg-transparent'
       }`}
     >
@@ -89,8 +89,16 @@ export default function Navbar() {
             WhatsApp Now
           </a>
           <button
+            type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl glass text-white lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            style={{
+              touchAction: 'manipulation',
+              pointerEvents: 'auto',
+              WebkitTapHighlightColor: 'transparent',
+            }}
+            className="inline-flex h-12 w-12 items-center justify-center rounded-xl glass text-white lg:hidden"
             aria-label="Toggle menu"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -98,41 +106,34 @@ export default function Navbar() {
         </div>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden lg:hidden"
-          >
-            <ul className="glass-strong space-y-1 px-4 pb-5 pt-2">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    className="block rounded-lg px-4 py-3 text-sm font-medium text-slate-200 transition-colors hover:bg-white/5 hover:text-white"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-              <li>
+      {open && (
+        <div className="lg:hidden z-[60] relative">
+          <ul id="mobile-menu" className="glass-strong relative z-[60] space-y-1 px-4 pb-5 pt-2">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
                 <a
-                  href={WHATSAPP_ENQUIRE}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white"
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="block rounded-lg px-4 py-3 text-sm font-medium text-slate-200 transition-colors hover:bg-white/5 hover:text-white"
                 >
-                  <MessageCircle className="h-4 w-4" />
-                  WhatsApp Now
+                  {link.label}
                 </a>
               </li>
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            ))}
+            <li>
+              <a
+                href={WHATSAPP_ENQUIRE}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white"
+              >
+                <MessageCircle className="h-4 w-4" />
+                WhatsApp Now
+              </a>
+            </li>
+          </ul>
+        </div>
+      )}
     </motion.header>
   );
 }
