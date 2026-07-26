@@ -8,7 +8,7 @@ export function Logo({ className = 'h-10 w-10' }: { className?: string }) {
   if (!imgError) {
     return (
       <img
-        src="/images/logo.jpg"
+        src="/images/pnr-traders-logo.jpg"
         alt="PNR Traders logo"
         className={`${className} rounded-[14px] object-contain`}
         onError={() => setImgError(true)}
